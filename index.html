@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+    <div class="main-container">
+        
+        <div class="sidebar">
+            
+            <div class="sidebar-nav">
+                <div class="logo">
+                    <i class="fa-brands fa-spotify" style="color: hsl(174, 97%, 49%); font-size: 24px;"></i> <span>Spotify</span>
+                </div>
+                <ul>
+                    <li class="active"><i class="fa-solid fa-house"></i> Home</li>
+                    <li><i class="fa-solid fa-magnifying-glass"></i> Search</li>
+                </ul>
+            </div>
+
+            <!--Library-->
+            <div class="sidebar-library">
+                <div class="library-header">
+                    <h3><i class="fa-solid fa-book"></i> Your Library</h3>
+                    <i class="fa-solid fa-plus add-icon"></i>
+                </div>
+                <ul>
+                    <li><i class="fa-solid fa-heart" style="color: #1db954;"></i> Liked Songs</li>
+                    
+                    
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="content">
+
+            <!-- Navbar -->
+            <div class="navbar">
+                <div class="nav-left">
+                    <button class="nav-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="nav-btn"><i class="fa-solid fa-chevron-right"></i></button>
+                    <input type="text" id="searchBox" class="search-box" placeholder="What do you want to play?">
+                </div>
+                
+                <div class="nav-right">
+                    <button class="install-btn"><i class="fa-solid fa-download"></i> Install App</button>
+                    <button class="profile-btn">M</button>
+                </div>
+            </div>
+
+             <h1 class="greeting">Good Evening</h1>
+            <div class="top-cards-grid">
+                <div class="top-card" data-index="0">
+                    <img src="images/liked.jpg">
+                    <span>Liked Songs</span>
+                </div>
+                <div class="top-card" data-index="1">
+                    <img src="images/lofi.jpg">
+                    <span>Daily Mix 1</span>
+                </div>
+                <div class="top-card" data-index="2">
+                    <img src="images/lofi.jpg">
+                    <span>Lo-Fi</span>
+                </div>
+                
+            </div>
+
+             
+            <h2 class="section-title">Made For You</h2>
+            <div class="playlist-container">
+                <div class="playlist-card" data-index="0">
+                    <div class="card-img-container">
+                        <img src="images/song1.jpg" alt="">
+                        <button class="play-hover-btn"><i class="fa-solid fa-play"></i></button>
+                    </div>
+                    <h4>Chill Hits</h4>
+                    <p>Relax and enjoy.</p>
+                </div>
+                <div class="playlist-card" data-index="1">
+                    <div class="card-img-container">
+                        <img src="images/arijit.jpg" alt="">
+                        <button class="play-hover-btn"><i class="fa-solid fa-play"></i></button>
+                    </div>
+                    <h4>Arijit Mix</h4>
+                    <p>Best songs by Arijit Singh.</p>
+                </div>
+                <div class="playlist-card" data-index="2">
+                    <div class="card-img-container">
+                        <img src="images/liked.jpg" alt="">
+                        <button class="play-hover-btn"><i class="fa-solid fa-play"></i></button>
+                    </div>
+                    <h4>Liked Songs</h4>
+                    <p>Your favourite collection.</p>
+                </div>
+            </div>
+            
+            <h2 class="section-title">Recently Played</h2>
+            <div class="playlist-container">
+                <div class="playlist-card">
+                    <div class="card-img-container">
+                        <img src="images/arijit.jpg" alt="">
+                        <button class="play-hover-btn"><i class="fa-solid fa-play"></i></button>
+                    </div>
+                    <h4>Arijit Hits</h4>
+                    <p>Recently Played</p>
+                </div>
+                <div class="playlist-card">
+                    <div class="card-img-container">
+                        <img src="images/lofi.jpg" alt="">
+                        <button class="play-hover-btn"><i class="fa-solid fa-play"></i></button>
+                    </div>
+                    <h4>Lo-Fi Beats</h4>
+                    <p>Recently Played</p>
+                </div>
+                <div class="playlist-card">
+                    <div class="card-img-container">
+                        <img src="images/liked.jpg" alt="">
+                        <button class="play-hover-btn"><i class="fa-solid fa-play"></i></button>
+                    </div>
+                    <h4>Liked Songs</h4>
+                    <p>Recently Played</p>
+                </div>
+            </div>
+
+            <footer class="footer">
+                <hr>
+                <p>© 2026 Spotify Clone | Made by Monika ❤️</p>
+            </footer>
+
+        </div>
+    </div>
+
+    
+    <audio id="audioPlayer"></audio>
+
+    
+    
+    <div class="music-player">
+        <div class="song-info">
+            <img src="images/song1.jpg" id="songImage" alt="">
+            <div>
+                <h4 id="songTitle">Song 1</h4>
+                <p>Spotify</p>
+            </div>
+            <i class="fa-regular fa-heart player-like-btn"></i>
+        </div>
+
+        <div class="player-controls">
+            <div class="control-buttons">
+                <i class="fa-solid fa-shuffle shuffle-btn"></i>
+                <i class="fa-solid fa-backward-step" id="prevBtn"></i>
+                <i class="fa-solid fa-circle-play main-play-btn" id="playBtn"></i>
+                <i class="fa-solid fa-forward-step" id="nextBtn"></i>
+                <i class="fa-solid fa-repeat repeat-btn"></i>
+            </div>
+            <div class="progress-container">
+                <span class="time-elapsed">0:00</span>
+                <input type="range" id="progressBar" min="0" max="100" value="0">
+                <span class="total-duration">3:45</span>
+            </div>
+        </div>
+
+        <div class="volume-control">
+            <i class="fa-solid fa-microphone sub-icon"></i>
+            <i class="fa-solid fa-queue sub-icon"></i>
+            <i class="fa-solid fa-volume-high"></i>
+            <input type="range" id="volumeBar" min="0" max="100" value="100">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
